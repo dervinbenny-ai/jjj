@@ -1,0 +1,61 @@
+{% extends 'booking/base.html' %}
+{% block title %}Admin Dashboard - Turf Elite{% endblock %}
+{% block content %}
+<section class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-3" data-aos="fade-up">
+            <div class="admin-card glass-card p-4 shadow-sm">
+                <h6>Total turfs</h6>
+                <h2>{{ total_turfs }}</h2>
+            </div>
+        </div>
+        <div class="col-lg-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="admin-card glass-card p-4 shadow-sm">
+                <h6>Bookings</h6>
+                <h2>{{ total_bookings }}</h2>
+            </div>
+        </div>
+        <div class="col-lg-3" data-aos="fade-up" data-aos-delay="200">
+            <div class="admin-card glass-card p-4 shadow-sm">
+                <h6>Users</h6>
+                <h2>{{ total_users }}</h2>
+            </div>
+        </div>
+        <div class="col-lg-3" data-aos="fade-up" data-aos-delay="300">
+            <div class="admin-card glass-card p-4 shadow-sm">
+                <h6>Revenue</h6>
+                <h2>${{ revenue }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="row g-4 mt-4">
+        <div class="col-lg-8" data-aos="fade-up">
+            <div class="glass-card p-4 shadow-sm">
+                <h5>Booking status</h5>
+                <div class="mt-3">
+                    {% for stat in booking_stats %}
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>{{ stat.status|title }}</span>
+                            <span>{{ stat.count }}</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-primary" role="progressbar" style="width: {{ stat.count|add:'0' }}%"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="glass-card p-4 shadow-sm">
+                <h5>Quick actions</h5>
+                <div class="d-grid gap-3 mt-3">
+                    <a href="{% url 'turf_list' %}" class="btn btn-outline-primary">Manage turfs</a>
+                    <a href="{% url 'user_dashboard' %}" class="btn btn-outline-secondary">View user dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

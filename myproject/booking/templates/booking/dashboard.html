@@ -1,0 +1,63 @@
+{% extends 'booking/base.html' %}
+{% block title %}Dashboard - Turf Elite{% endblock %}
+{% block content %}
+<section class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-8" data-aos="fade-up">
+            <div class="glass-card p-4 shadow-sm mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4>Your bookings</h4>
+                    <a href="{% url 'turf_list' %}" class="btn btn-outline-primary btn-sm">Book new turf</a>
+                </div>
+                {% if bookings %}
+                    <div class="list-group">
+                        {% for booking in bookings %}
+                        <div class="list-group-item list-group-item-action glass-card p-3 mb-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                                <div>
+                                    <h5>{{ booking.turf.name }}</h5>
+                                    <p class="mb-1 text-muted">{{ booking.date }} • {{ booking.slot_time }}</p>
+                                    <span class="badge bg-{{ booking.status == 'confirmed'|yesno:'success,warning' }}">{{ booking.get_status_display }}</span>
+                                </div>
+                                <div class="text-end">
+                                    <strong>${{ booking.total_price }}</strong>
+                                    <p class="text-muted mb-0">Invoice: {{ booking.invoice_number }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="alert alert-secondary">No bookings yet. Find a turf and reserve a slot to get started.</div>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="glass-card p-4 shadow-sm mb-4">
+                <h5>Wishlist</h5>
+                {% if favorites %}
+                    <ul class="list-group list-group-flush">
+                        {% for favorite in favorites %}
+                        <li class="list-group-item bg-transparent d-flex justify-content-between align-items-center">
+                            {{ favorite.turf.name }}
+                            <a href="{% url 'turf_detail' favorite.turf.slug %}" class="link-primary">View</a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted">Your wishlist is empty. Add top turfs from the listing page.</p>
+                {% endif %}
+            </div>
+            <div class="glass-card p-4 shadow-sm">
+                <h5>Quick actions</h5>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'profile' %}" class="btn btn-outline-primary">Edit profile</a>
+                    {% if user.is_staff %}
+                        <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary">Admin analytics</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

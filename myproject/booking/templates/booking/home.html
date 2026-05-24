@@ -1,0 +1,87 @@
+{% extends 'booking/base.html' %}
+{% block title %}Home - Turf Elite{% endblock %}
+{% block content %}
+<section class="hero-section py-6 bg-hero d-flex align-items-center text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7" data-aos="fade-right">
+                <span class="eyebrow">Premium Turf Booking</span>
+                <h1 class="display-4 fw-bold">Book elite turf courts in seconds</h1>
+                <p class="lead text-muted">Discover modern sports venues, view live availability, and confirm bookings with a luxury booking experience designed for athletes and clubs.</p>
+                <div class="mt-4">
+                    <a href="{% url 'turf_list' %}" class="btn btn-glow btn-lg me-2">Explore Turfs</a>
+                    <a href="{% url 'about' %}" class="btn btn-outline-light btn-lg">How it works</a>
+                </div>
+            </div>
+            <div class="col-lg-5" data-aos="zoom-in">
+                <div class="hero-card glass-card p-4 shadow-lg">
+                    <span class="badge bg-success mb-3">Best rated turf booking app</span>
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=80" alt="Sport" class="rounded-4 w-100" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="container py-5">
+    <div class="row text-center mb-5" data-aos="fade-up">
+        <div class="col-lg-4 mb-4">
+            <div class="stat-card glass-card p-4 shadow-sm">
+                <h2 class="counter" data-target="{{ stats.turfs }}">0</h2>
+                <p>Premium turf venues</p>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="stat-card glass-card p-4 shadow-sm">
+                <h2 class="counter" data-target="{{ stats.bookings }}">0</h2>
+                <p>Bookings completed</p>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="stat-card glass-card p-4 shadow-sm">
+                <h2 class="counter" data-target="{{ stats.users }}">0</h2>
+                <p>Active users</p>
+            </div>
+        </div>
+    </div>
+    <div class="row gy-4" data-aos="fade-up" data-aos-delay="100">
+        {% for turf in featured_turfs %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card turf-card h-100 shadow-sm border-0">
+                <div class="card-img-top overflow-hidden rounded-4">
+                    <img src="{{ turf.cover_image }}" alt="{{ turf.name }}" class="img-fluid" />
+                </div>
+                <div class="card-body">
+                    <div class="badge bg-primary mb-2">{{ turf.location }}</div>
+                    <h5 class="card-title">{{ turf.name }}</h5>
+                    <p class="card-text text-muted">{{ turf.description|truncatewords:18 }}</p>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span><i class="fas fa-star text-warning"></i> {{ turf.rating }} ({{ turf.review_count }})</span>
+                        <span class="text-success">{{ turf.availability_text }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <strong>${{ turf.price_per_hour }}/hr</strong>
+                        <a href="{{ turf.get_absolute_url }}" class="btn btn-sm btn-outline-primary">View</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+<section class="bg-dark text-white py-5" data-aos="fade-up" data-aos-delay="200">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-7">
+                <span class="eyebrow text-white">Built for athletes</span>
+                <h2 class="fw-bold">Stunning design. Secure booking. Real-time availability.</h2>
+                <p class="text-muted">Our turf booking platform combines a modern glassmorphism interface with thoughtful booking workflows and analytics to help you manage every game day.</p>
+            </div>
+            <div class="col-md-5 text-center">
+                <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=700&q=80" alt="Court" class="rounded-4 shadow-lg w-100" />
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

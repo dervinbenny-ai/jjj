@@ -1,0 +1,86 @@
+{% extends 'booking/base.html' %}
+{% block title %}{{ turf.name }} - Turf Elite{% endblock %}
+{% block content %}
+<section class="container py-5">
+    <div class="row gy-5">
+        <div class="col-lg-8" data-aos="fade-up">
+            <div class="gallery-grid mb-4">
+                <img src="{{ turf.cover_image }}" alt="{{ turf.name }}" class="rounded-4 w-100 shadow-sm" />
+            </div>
+            <div class="mb-4">
+                <h2>{{ turf.name }}</h2>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    {% for sport in turf.sport_list %}
+                    <span class="badge bg-primary">{{ sport }}</span>
+                    {% endfor %}
+                </div>
+                <div class="mb-3 d-flex gap-3 flex-wrap">
+                    <span><i class="fas fa-map-marker-alt"></i> {{ turf.location }}</span>
+                    <span><i class="fas fa-star text-warning"></i> {{ turf.rating }} / 5</span>
+                    <span><i class="fas fa-dollar-sign"></i> ${{ turf.price_per_hour }}/hr</span>
+                </div>
+                <p class="text-muted">{{ turf.description }}</p>
+            </div>
+            <div class="row gy-3">
+                {% for image in turf.gallery_list %}
+                <div class="col-md-6">
+                    <div class="glass-card p-3 shadow-sm">
+                        <img src="{{ image }}" alt="Gallery" class="rounded-4 w-100" />
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="col-lg-4" data-aos="fade-left">
+            <div class="booking-panel glass-card p-4 shadow-lg">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h4>Book Today</h4>
+                        <small class="text-muted">Instant confirmation and invoice</small>
+                    </div>
+                    <span class="badge bg-success">{{ turf.availability_text }}</span>
+                </div>
+                <div class="mb-3">
+                    <strong>${{ turf.price_per_hour }}</strong> per hour
+                </div>
+                <form action="{% url 'book_turf' turf.id %}" method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Date</label>
+                        <input type="date" name="date" value="{{ selected_date }}" class="form-control" min="{{ selected_date }}" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Time slot</label>
+                        <select name="slot_time" class="form-select" required>
+                            <option value="">Select a slot</option>
+                            {% for slot in available_slots %}
+                            <option value="{{ slot }}">{{ slot }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button class="btn btn-primary w-100">Reserve now</button>
+                </form>
+                {% if user.is_authenticated %}
+                    <div class="mt-4">
+                        {% if favorite %}
+                            <a href="{% url 'favorites' %}?turf={{ turf.id }}&action=remove" class="btn btn-outline-danger w-100">Remove from wishlist</a>
+                        {% else %}
+                            <a href="{% url 'favorites' %}?turf={{ turf.id }}&action=add" class="btn btn-outline-primary w-100">Add to wishlist</a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="mt-4 glass-card p-4 shadow-sm">
+                <h5>Available slots</h5>
+                <ul class="list-group list-group-flush">
+                    {% for slot in available_slots %}
+                    <li class="list-group-item bg-transparent text-success">{{ slot }}</li>
+                    {% empty %}
+                    <li class="list-group-item bg-transparent text-muted">No slots are available for the selected date.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

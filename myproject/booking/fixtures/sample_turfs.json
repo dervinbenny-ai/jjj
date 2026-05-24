@@ -1,0 +1,53 @@
+[
+  {
+    "model": "booking.turf",
+    "pk": 1,
+    "fields": {
+      "name": "Skyline Arena Turf",
+      "slug": "skyline-arena-turf",
+      "location": "City Center",
+      "sports": "Football, Cricket, Basketball",
+      "description": "A premium turf featuring polished lighting, live availability, and fast online booking for teams and leagues.",
+      "price_per_hour": "75.00",
+      "rating": "4.9",
+      "review_count": 56,
+      "is_available": true,
+      "cover_image": "https://images.unsplash.com/photo-1505842465776-3d5a6d494707?auto=format&fit=crop&w=900&q=80",
+      "gallery_images": "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=700&q=80,https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80"
+    }
+  },
+  {
+    "model": "booking.turf",
+    "pk": 2,
+    "fields": {
+      "name": "Riverside Sports Hub",
+      "slug": "riverside-sports-hub",
+      "location": "Riverside District",
+      "sports": "Football, Tennis, Futsal",
+      "description": "Modern turf venue with a scenic river view, premium locker rooms, and flexible booking for players of all levels.",
+      "price_per_hour": "62.50",
+      "rating": "4.8",
+      "review_count": 43,
+      "is_available": true,
+      "cover_image": "https://images.unsplash.com/photo-1496417263034-38ec4f0b665a?auto=format&fit=crop&w=900&q=80",
+      "gallery_images": "https://images.unsplash.com/photo-1541542684-62a3f7526f15?auto=format&fit=crop&w=700&q=80,https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=700&q=80"
+    }
+  },
+  {
+    "model": "booking.turf",
+    "pk": 3,
+    "fields": {
+      "name": "Summit Turf Arena",
+      "slug": "summit-turf-arena",
+      "location": "Uptown",
+      "sports": "Football, Cricket, Volleyball",
+      "description": "A stylish indoor-outdoor turf arena with polished courts, VIP access, and dynamic booking tools for sports communities.",
+      "price_per_hour": "82.00",
+      "rating": "4.7",
+      "review_count": 71,
+      "is_available": true,
+      "cover_image": "https://images.unsplash.com/photo-1509223197845-458d87318791?auto=format&fit=crop&w=900&q=80",
+      "gallery_images": "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=700&q=80,https://images.unsplash.com/photo-1496412705862-e0088f16f791?auto=format&fit=crop&w=700&q=80"
+    }
+  }
+]

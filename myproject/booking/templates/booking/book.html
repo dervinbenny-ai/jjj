@@ -1,0 +1,35 @@
+{% extends 'booking/base.html' %}
+{% block title %}Book {{ turf.name }} - Turf Elite{% endblock %}
+{% block content %}
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8" data-aos="fade-up">
+            <div class="glass-card p-5 shadow-lg">
+                <h3 class="mb-3">Confirm your booking</h3>
+                <p class="text-muted">Reserve <strong>{{ turf.name }}</strong> for your selected date and slot.</p>
+                <form method="post" class="row g-3">
+                    {% csrf_token %}
+                    {% if booking_form.non_field_errors %}
+                        <div class="col-12 alert alert-danger">{{ booking_form.non_field_errors }}</div>
+                    {% endif %}
+                    <div class="col-md-6">
+                        <label class="form-label">Date</label>
+                        {{ booking_form.date }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Time slot</label>
+                        {{ booking_form.slot_time }}
+                    </div>
+                    <div class="col-12">
+                        <div class="alert alert-secondary">Price per hour: <strong>${{ turf.price_per_hour }}</strong></div>
+                    </div>
+                    <div class="col-12 d-flex justify-content-between align-items-center">
+                        <a href="{{ turf.get_absolute_url }}" class="btn btn-outline-secondary">Back to detail</a>
+                        <button class="btn btn-primary">Confirm booking</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
